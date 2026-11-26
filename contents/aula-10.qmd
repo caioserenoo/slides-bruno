@@ -53,10 +53,7 @@ Para qualquer sistema de numeração de base $r$:
 
 ## Complemento de Radix ($r$'s Complement)
 
-- Para um número $N$ de $n$ dígitos na base $r$:
-
-$$r\text{'s comp} = r^n - N$$
-
+- Para um número $N$ de $n$ dígitos na base $r$: $$r\text{'s comp} = r^n - N$$
 - Onde:
   - **$N$**: número original dado
   - **$n$**: número total de dígitos de $N$
@@ -69,6 +66,8 @@ $$r\text{'s comp} = r^n - N$$
 - **Determinar o complemento de $10$ de $N = 5690$**:
   - $n = 4$ dígitos, $r = 10$
   
+::: {.fragment}
+
 $$
 \begin{aligned}
 \text{Comp.} &= 10^4 - 5690 \\
@@ -77,8 +76,10 @@ $$
 \end{aligned}
 $$
 
-- **Exemplo com 1 dígito ($N = 7$)**:
-  $$10^1 - 7 = 3$$
+:::
+
+- **Exemplo com 1 dígito** ($N = 7$): $$10^1 - 7 = 3$$
+
 
 ---
 
@@ -86,6 +87,8 @@ $$
 
 - **Determinar o complemento de $2$ de $N = (1101)_2$**:
   - $n = 4$ bits, $r = 2$
+
+::: {.fragment}
 
 $$
 \begin{aligned}
@@ -96,7 +99,10 @@ $$
 \end{aligned}
 $$
 
-::: {.callout-note}
+
+:::
+
+::: {.callout-note .fragment}
 ## Verificação em Decimal
 $16 - 13 = 3 = (11)_2$
 :::
@@ -117,17 +123,15 @@ $16 - 13 = 3 = (11)_2$
 
 ## Fórmula do Complemento $(r-1)$
 
-- Pela definição:
+- Pela definição: $$(r-1)\text{'s comp} = r^n - N - 1 = (r^n - 1) - N$$
+- **Relação fundamental**: $$(r-1)\text{'s comp} + 1 = r\text{'s comp}$$
 
-$$(r-1)\text{'s comp} = r^n - N - 1 = (r^n - 1) - N$$
-
-- **Relação fundamental**:
-
-$$(r-1)\text{'s comp} + 1 = r\text{'s comp}$$
 
 ::: {.callout-tip}
+
 ## Vantagem Computacional
 O cálculo do complemento $(r-1)$ **não precisa de "empresta 1"** (borrow) na subtração dígito a dígito!
+
 :::
 
 ---
@@ -145,37 +149,44 @@ Para obter o complemento de $(r-1)$, subtrai-se cada dígito do número $N$ do m
 
 ## Exemplo em Octal ($r = 8$)
 
-- **1) Encontrar o 7's comp de $N = 5674_8$**:
-  - Subtrai cada dígito de $7$:
+**1) Encontrar o 7's comp de $N = 5674_8$**:
+  - Subtrai cada dígito de $7$: 
+  $$
+    \begin{aligned}
+      7777_8 \\
+      - 5674_8 \\
+      \hline
+      2103_8
+    \end{aligned}
+  $$
 
-$$
-\begin{aligned}
-  7777_8 \\
-- 5674_8 \\
-\hline
-  2103_8
-\end{aligned}
-$$
+---
 
-- **2) Encontrar o 8's comp de $N = 5674_8$**:
-  - Adiciona $1$ ao complemento de 7:
-
-$$2103_8 + 1 = 2104_8$$
+**2) Encontrar o 8's comp de $N = 5674_8$**:
+  - Adiciona $1$ ao complemento de 7: $$2103_8 + 1 = 2104_8$$
 
 
 # Complementos em Binário
 
-## Complemento de 1 (1's Complement)
+## Complemento de 1 (1's Complement) {.smaller}
 
 - Para obter o 1's complemento de um número binário, **inverte-se todos os bits**:
 
-$$1 \rightarrow 0 \quad \text{e} \quad 0 \rightarrow 1$$
+::: {.fragment}
+
+$$
+1 \rightarrow 0 \quad \text{e} \quad 0 \rightarrow 1
+$$
+
+:::
 
 - **Exemplo**: Obtenha o 1's comp de $(1010)_2$
 
 ::: {.columns}
-::: {.column}
+::: {.column .fragment}
+
 **Via Subtração**:
+
 $$
 \begin{aligned}
   1111_2 \\
@@ -184,10 +195,12 @@ $$
   0101_2
 \end{aligned}
 $$
+
 :::
 
-::: {.column}
+::: {.column .fragment}
 **Via Inversão Direta**:
+
 $$
 \begin{aligned}
 1 \ 0 \ 1 \ 0 \\
@@ -195,7 +208,9 @@ $$
 0 \ 1 \ 0 \ 1
 \end{aligned}
 $$
+
 :::
+
 :::
 
 ---
@@ -204,9 +219,16 @@ $$
 
 - Calculado somando $1$ ao 1's complemento:
 
-$$2\text{'s comp} = 1\text{'s comp} + 1$$
+::: {.fragment}
+$$
+2\text{'s comp} = 1\text{'s comp} + 1
+$$
+
+:::
 
 - **Exemplo**: Obtenha o 2's comp de $(1011010)_2$
+
+::: {.fragment}
 
 $$
 \begin{aligned}
@@ -216,6 +238,8 @@ $$
 2\text{'s comp} &= 0100110_2
 \end{aligned}
 $$
+
+:::
 
 ---
 
@@ -234,6 +258,8 @@ Permite obter o complemento de 2 diretamente sem inverter todos os bits primeiro
 
 - **Exemplo 1**: $N = (10111000)_2$
 
+::: {.fragment}
+
 ```
 Número Original:  1 0 1 1 1 0 0 0
                   | | | | | \___/
@@ -242,6 +268,8 @@ Número Original:  1 0 1 1 1 0 0 0
                       |------------> Inverte restantes:  0100
 Resultado:        0 0 1 0 0 1 0 0 0  =>  (01001000)₂
 ```
+
+:::
 
 - **Exemplo 2**: $N = (101100)_2$
   - Copia `100`, inverte `101` $\rightarrow$ **Resp**: $(010100)_2$

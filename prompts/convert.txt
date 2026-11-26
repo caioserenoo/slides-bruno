@@ -159,7 +159,15 @@ flowchart LR
 ---
 
 ## 6. Fórmulas Matemáticas (LaTeX)
+- Sempre envolva as equações em um bloco de fragmento:
+  ```qmd
 
+  ::: {.fragment}
+  $$
+  \text{espaço para equação}
+  $$
+  :::
+  ```
 - **Inline**: `$A \cdot B + \bar{A} \cdot C$`
 - **Display (bloco centralizado)**:
   $$Y = \overline{A \cdot B} = \bar{A} + \bar{B}$$

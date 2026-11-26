@@ -22,23 +22,17 @@ format:
 # Representação de Dados Inteiros
 
 ## Categorias de Representação
+```{mermaid}
+flowchart LR
+  RD["Rep. de Dados Inteiros"] --> MAG["Magnitude"]
+  RD --> COMP["Complementos"]
 
-```mermaid
-flowchart TD
-    RD[Representação de Dados] --> MAG[Magnitude]
-    RD --> COMP[Complemento]
-    
-    MAG --> SS[Sem Sinal / Unsigned]
-    MAG --> CS[Com Sinal / Signed]
-    
-    COMP --> C1[Complemento de 1]
-    COMP --> C2[Complemento de 2]
+  MAG --> SS["Sem Sinal"]
+  MAG --> CS["Com Sinal"]
+  
+  COMP --> C1["Complemento de 1"]
+  COMP --> C2["Complemento de 2"]
 ```
-
-- **Sem Sinal**: Apenas números **positivos** ($\ge 0$).
-- **Com Sinal / Complementos**: Permitem números **positivos e negativos**.
-
----
 
 ## Representação dos Números Positivos
 
@@ -49,7 +43,6 @@ Em todas as 4 categorias, os **números positivos** são representados exatament
 
 - Apenas a representação dos números **negativos** varia entre os métodos.
 
----
 
 # Sinal e Magnitude (Signed Magnitude)
 
@@ -96,7 +89,6 @@ Represente os seguintes pares de números usando **Signed Magnitude**:
 3. $+16$ e $-16$
 :::
 
----
 
 # Complemento de 1 (1's Complement)
 
@@ -124,29 +116,23 @@ Represente os seguintes pares de números usando **Signed Magnitude**:
 :::
 :::
 
----
 
 ## O Problema do Zero em Complemento de 1
 
 ::: {.callout-danger}
-## Ambiguidade do Zero
 Existe dupla representação para o número **zero**:
 :::
 
 - $+0 = 0000_2$ (Zero Positivo)
 - $-0 = 1111_2$ (Zero Negativo)
-
 - Essa ambiguidade complica a implementação de circuitos aritméticos.
 
----
 
 ## Alcance (Range) — Complemento de 1
 
-- Fórmula para $n$ bits:
-  $$-\left(2^{n-1} - 1\right) \le X \le +\left(2^{n-1} - 1\right)$$
+- Fórmula para $n$ bits: $$-\left(2^{n-1} - 1\right) \le X \le +\left(2^{n-1} - 1\right)$$
 
-- **Exemplo para $n = 4$ bits**:
-  $$-7 \text{ até } +7$$
+- **Exemplo para $n = 4$ bits**: $$-7 \text{ até } +7$$
 
 ---
 
@@ -161,7 +147,7 @@ Represente os seguintes valores utilizando **Complemento de 1**:
 3. $+23$ e $-23$
 :::
 
----
+
 
 # Complemento de 2 (2's Complement)
 
@@ -172,33 +158,44 @@ Represente os seguintes valores utilizando **Complemento de 1**:
   2. Aplique o **Complemento de 1** (inverta todos os bits).
   3. **Somar 1** ao resultado.
 
+
+::: {.fragment}
+
 $$\text{2's Comp} = \text{1's Comp} + 1$$
+
+:::
 
 ---
 
-## Exemplos em Complemento de 2
+## Exemplos em Complemento de 2 {.smaller}
 
 ::: {.columns}
 ::: {.column}
-**Representar $-6$ ($n=4$ bits)**:
+
+**Representar $-6$<br>($n=4$ bits)**:
+
 - $+6 = 0110_2$
 - 1's Comp: $1001_2$
 - Somar $1$: $+ 1$
 - $-6 = \mathbf{1010_2}$
+
 :::
 
 ::: {.column}
-**Representar $-4$ ($n=4$ bits)**:
+
+**Representar $-4$<br>($n=4$ bits)**:
+
 - $+4 = 0100_2$
 - 1's Comp: $1011_2$
 - Somar $1$: $+ 1$
 - $-4 = \mathbf{1100_2}$
+
 :::
 :::
 
 ---
 
-## Unicidade do Zero em Complemento de 2
+## Unicidade do Zerto em Complemento de 2
 
 - **Zero Positivo**: $+0 = 0000_2$
 - **Invertendo**: $1111_2$
@@ -237,6 +234,8 @@ Existe **apenas uma representação para o zero** ($0000_2$).
 - O processo de **Complemento de 2 é reversível**:
   - Para encontrar o valor absoluto de $1011_2$ (que é negativo pois MSB = 1):
 
+::: {.fragment}
+
 $$
 \begin{aligned}
 \text{Número Original (-5)}: & \quad 1011_2 \\
@@ -245,6 +244,9 @@ $$
 \text{Resultado (+5)}: & \quad \mathbf{0101_2}
 \end{aligned}
 $$
+
+
+:::
 
 ---
 
@@ -259,7 +261,7 @@ $$
    - 5 bits
 :::
 
----
+
 
 # Subtração em Complemento de 2
 
@@ -295,6 +297,8 @@ Operação em 4 bits: $(0001)_2 - (1111)_2$  [em decimal: $1 - (-1)$]
 - $A = 0001_2$
 - $B = 1111_2 \implies -B = 0001_2$ (Complemento de 2 de $1111_2$)
 
+::: {.fragment}
+
 $$
 \begin{array}{r@{\quad}l}
 0001_2 & (A) \\
@@ -303,6 +307,9 @@ $$
 \mathbf{0010_2} & (+2_{10})
 \end{array}
 $$
+
+
+:::
 
 ---
 
@@ -313,6 +320,8 @@ Operação em 4 bits: $(1001)_2 - (0100)_2$
 - $A = 1001_2 = -7_{10}$
 - $B = 0100_2 = +4_{10} \implies -B = 1100_2$
 
+::: {.fragment}
+
 $$
 \begin{array}{r@{\quad}l}
 & 1001_2 \\
@@ -322,10 +331,13 @@ $$
 \end{array}
 $$
 
+
+:::
+
 - O resultado mantendo 4 bits seria $0101_2 = +5_{10}$.
 - **Porém**: $-7 - 4 = -11_{10}$, que está **fora do alcance** de 4 bits ($-8 \text{ a } +7$).
 
----
+
 
 # Overflow Aritmético
 
@@ -355,6 +367,8 @@ $$V = \bar{X}\bar{Y}Z + XY\bar{Z}$$
 Para a soma de $1001_2$ ($-7$) e $1100_2$ ($-4$):
 - $X = 1$, $Y = 1$, $Z = 0$
 
+::: {.fragment}
+
 $$
 \begin{aligned}
 V &= \bar{1} \cdot \bar{1} \cdot 0 + 1 \cdot 1 \cdot \bar{0} \\
@@ -362,6 +376,9 @@ V &= 0 \cdot 0 \cdot 0 + 1 \cdot 1 \cdot 1 \\
 V &= \mathbf{1} \quad \text{(OVERFLOW!)}
 \end{aligned}
 $$
+
+
+:::
 
 ---
 
@@ -405,7 +422,7 @@ Calcule as operações em Complemento de 2 (4 bits) e indique se ocorre overflow
 2. $(0111)_2 - (1110)_2$
 :::
 
----
+
 
 # Multiplicação e Divisão em Binário
 
@@ -421,6 +438,8 @@ Calcule as operações em Complemento de 2 (4 bits) e indique se ocorre overflow
 
 $$1100101_2 \times 111101_2 \quad (101_{10} \times 61_{10})$$
 
+::: {.fragment}
+
 $$
 \begin{array}{r@{\quad}l}
 & 1100101 \\
@@ -433,6 +452,9 @@ $$
 = & \mathbf{1100000010001_2} = 6161_{10}
 \end{array}
 $$
+
+
+:::
 
 ---
 

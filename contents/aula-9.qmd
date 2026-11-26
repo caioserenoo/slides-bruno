@@ -67,6 +67,8 @@ format:
 
 - Somar os números binários $110_2$ ($6_{10}$) e $101_2$ ($5_{10}$):
 
+::: {.fragment}
+
 $$
 \begin{array}{r@{\quad}l}
   \text{Carry:} & \small{1\,0\,0} \\
@@ -77,35 +79,35 @@ $$
 \end{array}
 $$
 
+:::
 - Análise posicional: $1 \times 2^3 + 0 \times 2^2 + 1 \times 2^1 + 1 \times 2^0 = 11_{10}$.
 
 ---
 
 ## Exercício: Adição Binária
 
-- Calcule a seguinte soma em binário:
-
-$$11011_2 + 1111_2$$
+- Calcule a seguinte soma em binário: $$11011_2 + 1111_2$$
 
 ::: {.fragment}
 ::: {.callout-tip}
 ## Resolução
+
 $$
-\begin{array}{r@{\quad}l}
-  \text{Carry:} & \small{1\,1\,1\,1\,1} \\
-  & 11011_2 \quad (27_{10}) \\
-+ & 01111_2 \quad (15_{10}) \\
-\hline
-  & \mathbf{101010_2} \quad (42_{10})
+\begin{array}{@{}l@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{\quad}l@{}}
+  \text{Carry: } & \small{1} & \small{1}  & \small{1} & \small{1} & \small{1} &  & \\
+      & & 1  & 1 & 0 & 1 & 1 \ \  (27_{10}) \\
+  +   & & 1  & 1 & 1 & 1 & 1  \ \ (15_{10}) \\
+  \hline{} \\
+  &\mathbf{1} & \mathbf{0} & \mathbf{1} & \mathbf{0} & \mathbf{1} & \mathbf{0} \ \ \mathbf{(42_{10})}
 \end{array}
 $$
+
 :::
 :::
 
 ---
 
-## Conceito: Subtração Binária (Empréstimo)
-
+## Conceito: Subtração Binária (Empréstimo) {.smaller}
 - Operações diretas sem empréstimo:
   - $1 - 0 = 1$
   - $1 - 1 = 0$
@@ -119,15 +121,14 @@ $$
 ## Exemplo: Subtração Binária
 
 - Subtrair $111_2$ ($7_{10}$) de $1110_2$ ($14_{10}$):
-
-$$
-\begin{array}{r@{\quad}l}
-  & 1110_2 \quad (14_{10}) \\
-- & 0111_2 \quad (7_{10}) \\
-\hline
-  & \mathbf{0111_2} \quad (7_{10})
-\end{array}
-$$
+  $$
+  \begin{array}{r@{\quad}l}
+    & 1110_2 \quad (14_{10}) \\
+  - & 0111_2 \quad (7_{10}) \\
+  \hline
+    & \mathbf{0111_2} \quad (7_{10})
+  \end{array}
+  $$
 
 - Coluna $2^0$: $0 - 1 \implies$ pede emprestado de $2^1$, tornando-se $(2 + 0) - 1 = 1$.
 
@@ -136,8 +137,7 @@ $$
 ## Exercício: Subtração Binária
 
 - Calcule a seguinte subtração em binário:
-
-$$10101_2 - 1111_2$$
+  $$10101_2 - 1111_2$$
 
 ::: {.fragment}
 ::: {.callout-tip}
@@ -168,8 +168,9 @@ $$
 
 ## Multiplicação Binária: Exemplo 1
 
-- Calcular $1010_2 \times 101_2$ ($10_{10} \times 5_{10} = 50_{10}$):
+- Calcular $1010_2 \times 101_2$:
 
+::: {.fragment}
 $$
 \begin{array}{r}
   1010_2 \\
@@ -182,32 +183,34 @@ $$
   \mathbf{110010_2} \quad (50_{10})
 \end{array}
 $$
+:::
 
 ---
 
 ## Multiplicação Binária: Exemplo 2
 
-- Calcular $1010_2 \times 11_2$ ($10_{10} \times 3_{10} = 30_{10}$):
+- Calcular $1010_2 \times 11_2$:
 
+::: {.fragment}
 $$
 \begin{array}{r}
   1010_2 \\
-\times \quad 11_2 \\
-\hline
+  \times \quad 11_2 \\
+  \hline
   1010 \\
-+ 1010\phantom{0} \\
-\hline
+  + 1010\phantom{0} \\
+  \hline
   \mathbf{11110_2} \quad (30_{10})
 \end{array}
 $$
+:::
+
 
 ---
 
 ## Exercício: Multiplicação Binária
 
-- Calcule o produto binário:
-
-$$1101_2 \times 11_2$$
+- Calcule o produto binário: $$1101_2 \times 11_2$$
 
 ::: {.fragment}
 ::: {.callout-tip}
@@ -241,6 +244,7 @@ $$
 
 - Calcular $101010_2 \div 110_2$ ($42_{10} \div 6_{10}$):
 
+::: {.fragment}
 $$
 \begin{array}{l}
 101010_2 \;\vert\; 110_2 \\
@@ -249,6 +253,9 @@ $$
 \text{Resto: } \mathbf{0_2}
 \end{array}
 $$
+:::
+
+---
 
 1. $101_2 < 110_2 \implies 0$ no quociente.
 2. $1010_2 \ge 110_2 \implies 1$ no quociente, resta $100_2$.
@@ -274,7 +281,6 @@ $$
 ---
 
 # Aritmética Octal
-
 ## Conceito: Adição Octal (Base 8)
 
 - Base $r = 8$: utilizar apenas os dígitos de **$0$ a $7$**.
@@ -285,7 +291,7 @@ $$
 
 ---
 
-## Adição Octal: Exemplos
+## Adição Octal: Exemplos {.smaller}
 
 ::: {.columns}
 ::: {.column}
@@ -326,9 +332,7 @@ $$
 
 ## Exercício: Adição Octal
 
-- Calcule a soma em base 8:
-
-$$1776_8 + 345_8$$
+- Calcule a soma em base 8: $$1776_8 + 345_8$$
 
 ::: {.fragment}
 ::: {.callout-tip}
@@ -365,7 +369,11 @@ $$
 - Coluna 1: $3 < 6 \implies (8+3) - 6 = \mathbf{5}$
 - Coluna 2: $6 - 5 = \mathbf{1}$
 
+
+::: {.fragment}
 $$\text{Resultado: } \mathbf{157_8}$$
+:::
+
 :::
 
 ::: {.column}
@@ -375,11 +383,14 @@ $$\text{Resultado: } \mathbf{157_8}$$
 - Coluna 1: $1 < 6 \implies (8+1) - 6 = \mathbf{3}$
 - Coluna 2: $5 - 2 = \mathbf{3}$
 
+
+::: {.fragment}
 $$\text{Resultado: } \mathbf{337_8}$$
+:::
+
 :::
 :::
 
----
 
 ## Exercícios: Subtração Octal
 
@@ -408,7 +419,7 @@ $$\text{Resultado: } \mathbf{337_8}$$
 ## Multiplicação Octal: Exemplos
 
 ::: {.columns}
-::: {.column}
+::: {.column .fragment}
 **Exemplo 1:** $72_8 \times 12_8$
 
 $$
@@ -424,7 +435,7 @@ $$
 $$
 :::
 
-::: {.column}
+::: {.column .fragment}
 **Exemplo 2:** $357_8 \times 23_8$
 
 $$
@@ -457,7 +468,6 @@ $$
 :::
 :::
 
----
 
 # Aritmética Hexadecimal
 
@@ -474,9 +484,10 @@ $$
 ## Adição Hexadecimal: Exemplos
 
 ::: {.columns}
-::: {.column}
+::: {.column .fragment}
 **Exemplo 1:**
 
+::: {.fragment}
 $$
 \begin{array}{r}
   5689_{16} \\
@@ -485,13 +496,16 @@ $$
   \mathbf{9BFD_{16}}
 \end{array}
 $$
+:::
 
 - $8+7=15 \implies \text{F}$
 - $6+5=11 \implies \text{B}$
 :::
 
-::: {.column}
+::: {.column .fragment}
 **Exemplo 2:**
+
+::: {.fragment}
 
 $$
 \begin{array}{r}
@@ -502,6 +516,8 @@ $$
   \mathbf{188A_{16}}
 \end{array}
 $$
+
+:::
 
 - $\text{D}+\text{D} = 26 = 1\times 16 + \mathbf{10(\text{A})}$
 - $1+\text{D}+\text{A} = 24 = 1\times 16 + \mathbf{8}$
@@ -590,6 +606,8 @@ $$
 
 - Calcular $94_{16} \times 12_{16}$:
 
+::: {.fragment}
+
 $$
 \begin{array}{r}
   94_{16} \\
@@ -602,6 +620,8 @@ $$
 \end{array}
 $$
 
+:::
+
 - $2 \times 4 = 8$
 - $2 \times 9 = 18_{10} = 1 \times 16 + 2 \implies 128_{16}$
 
@@ -610,6 +630,9 @@ $$
 ## Multiplicação Hexadecimal: Exemplo 2
 
 - Calcular $\text{ABC}_{16} \times 23_{16}$:
+
+
+::: {.fragment}
 
 $$
 \begin{array}{r}
@@ -622,6 +645,8 @@ $$
   \mathbf{177B4_{16}}
 \end{array}
 $$
+
+:::
 
 - $3 \times \text{C} = 36_{10} = 2 \times 16 + \mathbf{4}$ (vai 2)
 - $3 \times \text{B} + 2 = 35_{10} = 2 \times 16 + \mathbf{3}$ (vai 2)
