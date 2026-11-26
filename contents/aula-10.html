@@ -182,10 +182,7 @@ Caio Sereno Santos Rebouças
 <section id="complemento-de-radix-rs-complement" class="slide level2">
 <h2>Complemento de Radix (<span class="math inline">\(r\)</span>’s Complement)</h2>
 <ul>
-<li class="fragment">Para um número <span class="math inline">\(N\)</span> de <span class="math inline">\(n\)</span> dígitos na base <span class="math inline">\(r\)</span>:</li>
-</ul>
-<p><span class="math display">\[r\text{'s comp} = r^n - N\]</span></p>
-<ul>
+<li class="fragment">Para um número <span class="math inline">\(N\)</span> de <span class="math inline">\(n\)</span> dígitos na base <span class="math inline">\(r\)</span>: <span class="math display">\[r\text{'s comp} = r^n - N\]</span></li>
 <li class="fragment">Onde:
 <ul>
 <li class="fragment"><strong><span class="math inline">\(N\)</span></strong>: número original dado</li>
@@ -202,6 +199,7 @@ Caio Sereno Santos Rebouças
 <li class="fragment"><span class="math inline">\(n = 4\)</span> dígitos, <span class="math inline">\(r = 10\)</span></li>
 </ul></li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{aligned}
 \text{Comp.} &amp;= 10^4 - 5690 \\
@@ -209,8 +207,9 @@ Caio Sereno Santos Rebouças
              &amp;= 4310
 \end{aligned}
 \]</span></p>
+</div>
 <ul>
-<li class="fragment"><strong>Exemplo com 1 dígito (<span class="math inline">\(N = 7\)</span>)</strong>: <span class="math display">\[10^1 - 7 = 3\]</span></li>
+<li class="fragment"><strong>Exemplo com 1 dígito</strong> (<span class="math inline">\(N = 7\)</span>): <span class="math display">\[10^1 - 7 = 3\]</span></li>
 </ul>
 </section>
 <section id="exemplo-base-binária-r-2" class="slide level2">
@@ -221,6 +220,7 @@ Caio Sereno Santos Rebouças
 <li class="fragment"><span class="math inline">\(n = 4\)</span> bits, <span class="math inline">\(r = 2\)</span></li>
 </ul></li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{aligned}
 \text{Comp.} &amp;= (2^4)_{10} - (1101)_2 \\
@@ -229,6 +229,8 @@ Caio Sereno Santos Rebouças
              &amp;= (00011)_2 = (11)_2
 \end{aligned}
 \]</span></p>
+</div>
+<div class="fragment">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -239,6 +241,7 @@ Caio Sereno Santos Rebouças
 </div>
 <div class="callout-content">
 <p><span class="math inline">\(16 - 13 = 3 = (11)_2\)</span></p>
+</div>
 </div>
 </div>
 </div>
@@ -285,13 +288,9 @@ Caio Sereno Santos Rebouças
 <section id="fórmula-do-complemento-r-1" class="slide level2">
 <h2>Fórmula do Complemento <span class="math inline">\((r-1)\)</span></h2>
 <ul>
-<li class="fragment">Pela definição:</li>
+<li class="fragment">Pela definição: <span class="math display">\[(r-1)\text{'s comp} = r^n - N - 1 = (r^n - 1) - N\]</span></li>
+<li class="fragment"><strong>Relação fundamental</strong>: <span class="math display">\[(r-1)\text{'s comp} + 1 = r\text{'s comp}\]</span></li>
 </ul>
-<p><span class="math display">\[(r-1)\text{'s comp} = r^n - N - 1 = (r^n - 1) - N\]</span></p>
-<ul>
-<li class="fragment"><strong>Relação fundamental</strong>:</li>
-</ul>
-<p><span class="math display">\[(r-1)\text{'s comp} + 1 = r\text{'s comp}\]</span></p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -318,45 +317,41 @@ Caio Sereno Santos Rebouças
 </section>
 <section id="exemplo-em-octal-r-8" class="slide level2">
 <h2>Exemplo em Octal (<span class="math inline">\(r = 8\)</span>)</h2>
-<ul>
-<li class="fragment"><strong>1) Encontrar o 7’s comp de <span class="math inline">\(N = 5674_8\)</span></strong>:
-<ul>
-<li class="fragment">Subtrai cada dígito de <span class="math inline">\(7\)</span>:</li>
-</ul></li>
-</ul>
-<p><span class="math display">\[
-\begin{aligned}
-  7777_8 \\
-- 5674_8 \\
-\hline
-  2103_8
-\end{aligned}
-\]</span></p>
-<ul>
-<li class="fragment"><strong>2) Encontrar o 8’s comp de <span class="math inline">\(N = 5674_8\)</span></strong>:
-<ul>
-<li class="fragment">Adiciona <span class="math inline">\(1\)</span> ao complemento de 7:</li>
-</ul></li>
-</ul>
-<p><span class="math display">\[2103_8 + 1 = 2104_8\]</span></p>
+<p><strong>1) Encontrar o 7’s comp de <span class="math inline">\(N = 5674_8\)</span></strong>: - Subtrai cada dígito de <span class="math inline">\(7\)</span>: <span class="math display">\[
+    \begin{aligned}
+      7777_8 \\
+      - 5674_8 \\
+      \hline
+      2103_8
+    \end{aligned}
+  \]</span></p>
+</section>
+<section class="slide level2">
+
+<p><strong>2) Encontrar o 8’s comp de <span class="math inline">\(N = 5674_8\)</span></strong>: - Adiciona <span class="math inline">\(1\)</span> ao complemento de 7: <span class="math display">\[2103_8 + 1 = 2104_8\]</span></p>
 </section></section>
 <section>
 <section id="complementos-em-binário" class="title-slide slide level1 center">
 <h1>Complementos em Binário</h1>
 
 </section>
-<section id="complemento-de-1-1s-complement" class="slide level2">
+<section id="complemento-de-1-1s-complement" class="slide level2 smaller">
 <h2>Complemento de 1 (1’s Complement)</h2>
 <ul>
 <li class="fragment">Para obter o 1’s complemento de um número binário, <strong>inverte-se todos os bits</strong>:</li>
 </ul>
-<p><span class="math display">\[1 \rightarrow 0 \quad \text{e} \quad 0 \rightarrow 1\]</span></p>
+<div class="fragment">
+<p><span class="math display">\[
+1 \rightarrow 0 \quad \text{e} \quad 0 \rightarrow 1
+\]</span></p>
+</div>
 <ul>
 <li class="fragment"><strong>Exemplo</strong>: Obtenha o 1’s comp de <span class="math inline">\((1010)_2\)</span></li>
 </ul>
 <div class="columns">
-<div class="column">
-<p><strong>Via Subtração</strong>: <span class="math display">\[
+<div class="column fragment">
+<p><strong>Via Subtração</strong>:</p>
+<p><span class="math display">\[
 \begin{aligned}
   1111_2 \\
 - 1010_2 \\
@@ -364,8 +359,9 @@ Caio Sereno Santos Rebouças
   0101_2
 \end{aligned}
 \]</span></p>
-</div><div class="column">
-<p><strong>Via Inversão Direta</strong>: <span class="math display">\[
+</div><div class="column fragment">
+<p><strong>Via Inversão Direta</strong>:</p>
+<p><span class="math display">\[
 \begin{aligned}
 1 \ 0 \ 1 \ 0 \\
 \downarrow \ \downarrow \ \downarrow \ \downarrow \\
@@ -379,10 +375,15 @@ Caio Sereno Santos Rebouças
 <ul>
 <li class="fragment">Calculado somando <span class="math inline">\(1\)</span> ao 1’s complemento:</li>
 </ul>
-<p><span class="math display">\[2\text{'s comp} = 1\text{'s comp} + 1\]</span></p>
+<div class="fragment">
+<p><span class="math display">\[
+2\text{'s comp} = 1\text{'s comp} + 1
+\]</span></p>
+</div>
 <ul>
 <li class="fragment"><strong>Exemplo</strong>: Obtenha o 2’s comp de <span class="math inline">\((1011010)_2\)</span></li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{aligned}
 1\text{'s comp} &amp;= 0100101_2 \\
@@ -391,6 +392,7 @@ Caio Sereno Santos Rebouças
 2\text{'s comp} &amp;= 0100110_2
 \end{aligned}
 \]</span></p>
+</div>
 </section>
 <section id="algoritmo-rápido-para-2s-complement" class="slide level2">
 <h2>Algoritmo Rápido para 2’s Complement</h2>
@@ -407,12 +409,14 @@ Caio Sereno Santos Rebouças
 <ul>
 <li class="fragment"><strong>Exemplo 1</strong>: <span class="math inline">\(N = (10111000)_2\)</span></li>
 </ul>
+<div class="fragment">
 <pre><code>Número Original:  1 0 1 1 1 0 0 0
                   | | | | | \___/
                   | | | | |   |---&gt; Copia zeros e 1º um: 1000
                   \_______/
                       |------------&gt; Inverte restantes:  0100
 Resultado:        0 0 1 0 0 1 0 0 0  =&gt;  (01001000)₂</code></pre>
+</div>
 <ul>
 <li class="fragment"><strong>Exemplo 2</strong>: <span class="math inline">\(N = (101100)_2\)</span>
 <ul>

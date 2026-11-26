@@ -159,9 +159,12 @@ Caio Sereno Santos Rebouças
 <ul>
 <li class="fragment">Para converter um número em qualquer base <span class="math inline">\(r\)</span> para a base <strong>Decimal</strong> (<span class="math inline">\(r=10\)</span>), expande-se a <strong>soma ponderada</strong> das suas potências de <span class="math inline">\(r\)</span>.</li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 (\dots a_3 a_2 a_1 a_0 \cdot a_{-1} a_{-2} \dots)_r = (\dots)_{10}
 \]</span></p>
+</div>
+<div class="fragment">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -177,32 +180,58 @@ Caio Sereno Santos Rebouças
 </div>
 </div>
 </div>
+</div>
 </section>
 <section id="binário-rightarrow-decimal-exemplo" class="slide level2">
 <h2>Binário <span class="math inline">\(\rightarrow\)</span> Decimal: Exemplo</h2>
-<p><strong>Exemplo:</strong> Converter <span class="math inline">\((10101,11)_2 \rightarrow (\ \ \dots\ \ )_{10}\)</span></p>
+<p><strong>Exemplo:</strong> Converter <span class="math inline">\((10101,11)_2 \rightarrow (\ \ \dots\ \ )_{10}\)</span> - <strong>Posições dos dígitos:</strong></p>
+<div class="fragment">
+<table class="caption-top" data-quarto-postprocess="true" style="text-align: center">
+<tbody>
+<tr class="odd">
+<td>Dígito</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">.</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td>Pos.</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-2</td>
+</tr>
+</tbody>
+</table>
+</div>
 <ul>
-<li class="fragment"><strong>Posições dos dígitos:</strong></li>
-</ul>
-<p><span class="math display">\[
-\begin{array}{rcccccc}
-\text{Dígito:} &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \ \cdot\ 1 &amp; 1 \\
-\text{Posição ($i$):} &amp; 4 &amp; 3 &amp; 2 &amp; 1 &amp; 0 \ \ \ \ -1 &amp; -2
-\end{array}
-\]</span></p>
-<ul>
-<li class="fragment"><strong>Expansão:</strong></li>
-</ul>
-<p><span class="math display">\[
+<li class="fragment"><strong>Expansão:</strong> <span class="math display">\[
 1 \cdot 2^4 + 0 \cdot 2^3 + 1 \cdot 2^2 + 0 \cdot 2^1 + 1 \cdot 2^0 + 1 \cdot 2^{-1} + 1 \cdot 2^{-2}
-\]</span></p>
+\]</span></li>
+</ul>
 </section>
 <section id="binário-rightarrow-decimal-resolução" class="slide level2">
 <h2>Binário <span class="math inline">\(\rightarrow\)</span> Decimal: Resolução</h2>
 <ul>
-<li class="fragment"><p><strong>Parte Inteira:</strong> <span class="math display">\[16 + 0 + 4 + 0 + 1 = 21\]</span></p></li>
-<li class="fragment"><p><strong>Parte Fracionária:</strong> <span class="math display">\[\frac{1}{2^1} + \frac{1}{2^2} = \frac{1}{2} + \frac{1}{4} = \frac{2 + 1}{4} = 0,75\]</span></p></li>
+<li class="fragment"><p><strong>Parte Inteira:</strong> <span class="math display">\[
+16 + 0 + 4 + 0 + 1 = 21
+\]</span></p></li>
+<li class="fragment"><p><strong>Parte Fracionária:</strong> <span class="math display">\[
+\frac{1}{2^1} + \frac{1}{2^2} = \frac{1}{2} + \frac{1}{4} = \frac{2 + 1}{4} = 0,75
+\]</span></p></li>
 </ul>
+</section>
+<section class="slide level2">
+
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -228,8 +257,7 @@ Caio Sereno Santos Rebouças
 <p><strong>Para Praticar em Casa (H.W.)</strong></p>
 </div>
 <div class="callout-content">
-<p>Converta o número binário com parte fracionária para a base decimal:</p>
-<p><span class="math display">\[
+<p>Converta o número binário com parte fracionária para a base decimal: <span class="math display">\[
 (1101100,101)_2 \rightarrow (\ \ \dots\ \ )_{10}
 \]</span></p>
 </div>
@@ -243,6 +271,9 @@ Caio Sereno Santos Rebouças
 <li class="fragment">A parte inteira é multiplicada por potências de <strong><span class="math inline">\(8^i\)</span></strong> (<span class="math inline">\(i \ge 0\)</span>).</li>
 <li class="fragment">A parte fracionária é multiplicada por potências de <strong><span class="math inline">\(8^{-i}\)</span></strong> (<span class="math inline">\(i \ge 1\)</span>).</li>
 </ul>
+</section>
+<section class="slide level2">
+
 <p><span class="math display">\[
 \underbrace{O_3 O_2 O_1 O_0}_{\text{Parte Inteira}} \cdot \underbrace{O_{-1} O_{-2}}_{\text{Parte Fracionária}}
 \]</span></p>
@@ -257,6 +288,9 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <li class="fragment"><p><strong>Expansão:</strong> <span class="math display">\[5 \cdot 8^1 + 7 \cdot 8^0 + 4 \cdot 8^{-1}\]</span></p></li>
 <li class="fragment"><p><strong>Cálculo:</strong> <span class="math display">\[40 + 7 + \frac{4}{8} = 47 + 0,5\]</span></p></li>
 </ul>
+</section>
+<section class="slide level2">
+
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -280,6 +314,9 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <ul>
 <li class="fragment"><strong>Valores das potências:</strong> <span class="math display">\[4 \cdot 512 + 5 \cdot 64 + 0 \cdot 8 + 7 \cdot 1 + \frac{4}{8} + \frac{4}{64}\]</span> <span class="math display">\[2048 + 320 + 0 + 7 + \frac{8 + 1}{16}\]</span></li>
 </ul>
+</section>
+<section class="slide level2">
+
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -296,6 +333,7 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 </section>
 <section id="exercícios-propostos-octal-rightarrow-decimal" class="slide level2">
 <h2>Exercícios Propostos (Octal <span class="math inline">\(\rightarrow\)</span> Decimal)</h2>
+<div class="fragment">
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -312,24 +350,59 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 </div>
 </div>
 </div>
+</div>
 </section>
 <section id="hexadecimal-rightarrow-decimal-conceito" class="slide level2">
 <h2>Hexadecimal <span class="math inline">\(\rightarrow\)</span> Decimal: Conceito</h2>
+<div class="columns fragment">
+<div class="column">
 <ul>
 <li class="fragment">Base <span class="math inline">\(r = 16\)</span> (dígitos de 0 a 9 e letras de A a F).</li>
 <li class="fragment">A expansão utiliza potências da base <strong>16</strong>.</li>
 </ul>
-<div class="columns">
-<div class="column">
+<div class="fragment">
 <p><span class="math display">\[
 \begin{aligned}
-&amp;h_3 h_2 h_1 h_0 \cdot h_{-1} h_{-2} \\
-=\ &amp;h_3 \cdot 16^3 + h_2 \cdot 16^2 + h_1 \cdot 16^1 + h_0 \cdot 16^0 \\
-&amp;+\ h_{-1} \cdot 16^{-1} + h_{-2} \cdot 16^{-2}
+&amp;h_3 h_2 h_1 h_0 , h_{-1} h_{-2} \\
+&amp;16^3 + \dots + h_{-2} \cdot 16^{-2}
 \end{aligned}
 \]</span></p>
-</div><div class="column">
-<p><strong>Mapeamento Hexadecimal:</strong> - <span class="math inline">\(A \rightarrow 10\)</span> - <span class="math inline">\(B \rightarrow 11\)</span> - <span class="math inline">\(C \rightarrow 12\)</span> - <span class="math inline">\(D \rightarrow 13\)</span> - <span class="math inline">\(E \rightarrow 14\)</span> - <span class="math inline">\(F \rightarrow 15\)</span></p>
+</div>
+</div><div class="column fragment">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Base 10</th>
+<th style="text-align: center;">Base HEX</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">A</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">B</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">E</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">F</td>
+</tr>
+</tbody>
+</table>
 </div></div>
 </section>
 <section id="hexadecimal-rightarrow-decimal-exemplo-1" class="slide level2">
@@ -339,6 +412,9 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <li class="fragment"><strong>Substituição dos símbolos:</strong> <span class="math inline">\(B=11\)</span>, <span class="math inline">\(A=10\)</span>, <span class="math inline">\(D=13\)</span></li>
 <li class="fragment"><strong>Expansão:</strong> <span class="math display">\[11 \cdot 16^2 + 10 \cdot 16^1 + 13 \cdot 16^0\]</span> <span class="math display">\[11 \cdot 256 + 10 \cdot 16 + 13 \cdot 1\]</span> <span class="math display">\[2816 + 160 + 13\]</span></li>
 </ul>
+</section>
+<section class="slide level2">
+
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -359,6 +435,9 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <ul>
 <li class="fragment"><strong>Expansão:</strong> <span class="math display">\[5 \cdot 16^1 + 7 \cdot 16^0 + 4 \cdot 16^{-1}\]</span> <span class="math display">\[80 + 7 + \frac{4}{16}\]</span> <span class="math display">\[80 + 7 + 0,25\]</span></li>
 </ul>
+</section>
+<section class="slide level2">
+
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -391,9 +470,6 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
 </section></section>
 <section>
 <section id="conversão-binário-longleftrightarrow-octal" class="title-slide slide level1 center">
@@ -407,7 +483,7 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <li class="fragment">Como <span class="math inline">\(2^3 = 8\)</span>, <strong>cada dígito octal</strong> equivale a um grupo de <strong>3 bits</strong> em binário.</li>
 </ul>
 <div class="columns">
-<div class="column">
+<div class="column fragment">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -434,7 +510,7 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 </tr>
 </tbody>
 </table>
-</div><div class="column">
+</div><div class="column fragment">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -466,12 +542,13 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <section id="octal-rightarrow-binário-exemplos" class="slide level2">
 <h2>Octal <span class="math inline">\(\rightarrow\)</span> Binário: Exemplos</h2>
 <p>Substitua <strong>cada dígito octal</strong> por seu equivalente em <strong>3 bits</strong>:</p>
-<ul>
-<li class="fragment"><p><strong>Exemplo 1:</strong> <span class="math inline">\((37,45)_8 \rightarrow (\ \ \dots\ \ )_2\)</span> <span class="math display">\[3 \rightarrow 011 \quad|\quad 7 \rightarrow 111 \quad\cdot\quad 4 \rightarrow 100 \quad|\quad 5 \rightarrow 101\]</span> <span class="math display">\[(37,45)_8 = (011111,100101)_2\]</span></p></li>
-<li class="fragment"><p><strong>Exemplo 2:</strong> <span class="math inline">\((22,07)_8 \rightarrow (\ \ \dots\ \ )_2\)</span> <span class="math display">\[2 \rightarrow 010 \quad|\quad 2 \rightarrow 010 \quad\cdot\quad 0 \rightarrow 000 \quad|\quad 7 \rightarrow 111\]</span> <span class="math display">\[(22,07)_8 = (010010,000111)_2\]</span></p></li>
-</ul>
+<p><strong>Exemplo 1:</strong> <span class="math inline">\((37,45)_8 \rightarrow (\ \ \dots\ \ )_2\)</span> <span class="math display">\[3 \rightarrow 011 \quad|\quad 7 \rightarrow 111 \quad\cdot\quad 4 \rightarrow 100 \quad|\quad 5 \rightarrow 101\]</span> <span class="math display">\[(37,45)_8 = (011111,100101)_2\]</span></p>
 </section>
-<section id="binário-rightarrow-octal-regra-prática" class="slide level2">
+<section class="slide level2">
+
+<p><strong>Exemplo 2:</strong> <span class="math inline">\((22,07)_8 \rightarrow (\ \ \dots\ \ )_2\)</span> <span class="math display">\[2 \rightarrow 010 \quad|\quad 2 \rightarrow 010 \quad\cdot\quad 0 \rightarrow 000 \quad|\quad 7 \rightarrow 111\]</span> <span class="math display">\[(22,07)_8 = (010010,000111)_2\]</span></p>
+</section>
+<section id="binário-rightarrow-octal-regra-prática" class="slide level2 smaller">
 <h2>Binário <span class="math inline">\(\rightarrow\)</span> Octal: Regra Prática</h2>
 <ol type="1">
 <li class="fragment"><strong>Localize o ponto</strong> fracionário.</li>
@@ -486,13 +563,11 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 </section>
 <section id="binário-rightarrow-octal-exemplos" class="slide level2">
 <h2>Binário <span class="math inline">\(\rightarrow\)</span> Octal: Exemplos</h2>
-<ul>
-<li class="fragment"><p><strong>Exemplo 1:</strong> <span class="math inline">\((010110,110)_2 \rightarrow (\ \ \dots\ \ )_8\)</span> <span class="math display">\[\underbrace{010}_{2} \ \underbrace{110}_{6} \ \cdot \ \underbrace{110}_{6} \implies (26,6)_8\]</span></p></li>
-<li class="fragment"><p><strong>Exemplo 2:</strong> <span class="math inline">\((1001,1)_2 \rightarrow (\ \ \dots\ \ )_8\)</span></p>
-<ul>
-<li class="fragment">Adicionando zeros de preenchimento: <span class="math display">\[\underbrace{001}_{1} \ \underbrace{001}_{1} \ \cdot \ \underbrace{100}_{4} \implies (11,4)_8\]</span></li>
-</ul></li>
-</ul>
+<p><strong>Exemplo 1:</strong> <span class="math inline">\((010110,110)_2 \rightarrow (\ \ \dots\ \ )_8\)</span> <span class="math display">\[\underbrace{010}_{2} \ \underbrace{110}_{6} \ \cdot \ \underbrace{110}_{6} \implies (26,6)_8\]</span></p>
+</section>
+<section class="slide level2">
+
+<p><strong>Exemplo 2:</strong> <span class="math inline">\((1001,1)_2 \rightarrow (\ \ \dots\ \ )_8\)</span> - Adicionando zeros de preenchimento: <span class="math display">\[\underbrace{001}_{1} \ \underbrace{001}_{1} \ \cdot \ \underbrace{100}_{4} \implies (11,4)_8\]</span></p>
 </section>
 <section id="exercícios-propostos-binário-longleftrightarrow-octal" class="slide level2">
 <h2>Exercícios Propostos (Binário <span class="math inline">\(\Longleftrightarrow\)</span> Octal)</h2>
@@ -512,9 +587,6 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
 </section></section>
 <section>
 <section id="conversão-hexadecimal-longleftrightarrow-binário" class="title-slide slide level1 center">
@@ -527,6 +599,9 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <li class="fragment">Existem <strong>16 dígitos</strong> no sistema hexadecimal (<span class="math inline">\(r=16\)</span>).</li>
 <li class="fragment">Como <span class="math inline">\(2^4 = 16\)</span>, <strong>cada dígito hexadecimal</strong> equivale a <strong>4 bits</strong> em binário.</li>
 </ul>
+</section>
+<section class="slide level2">
+
 <div class="columns">
 <div class="column">
 <table class="caption-top">
@@ -619,10 +694,11 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <section id="hexadecimal-rightarrow-binário-exemplos" class="slide level2">
 <h2>Hexadecimal <span class="math inline">\(\rightarrow\)</span> Binário: Exemplos</h2>
 <p>Substitua <strong>cada dígito hexadecimal</strong> por seu grupo de <strong>4 bits</strong>:</p>
-<ul>
-<li class="fragment"><p><strong>Exemplo 1:</strong> <span class="math inline">\((259\text{A})_{16} \rightarrow (\ \ \dots\ \ )_2\)</span> <span class="math display">\[2 \rightarrow 0010 \quad|\quad 5 \rightarrow 0101 \quad|\quad 9 \rightarrow 1001 \quad|\quad \text{A} \rightarrow 1010\]</span> <span class="math display">\[(259\text{A})_{16} = (0010010110011010)_2\]</span></p></li>
-<li class="fragment"><p><strong>Exemplo 2:</strong> <span class="math inline">\((\text{CAFE},3\text{D})_{16} \rightarrow (\ \ \dots\ \ )_2\)</span> <span class="math display">\[\text{C} \rightarrow 1100 \quad|\quad \text{A} \rightarrow 1010 \quad|\quad \text{F} \rightarrow 1111 \quad|\quad \text{E} \rightarrow 1110\]</span> <span class="math display">\[\cdot \quad 3 \rightarrow 0011 \quad|\quad \text{D} \rightarrow 1101\]</span> <span class="math display">\[(\text{CAFE},3\text{D})_{16} = (1100101011111110,00111101)_2\]</span></p></li>
-</ul>
+<p><strong>Exemplo 1:</strong> <span class="math inline">\((259\text{A})_{16} \rightarrow (\ \ \dots\ \ )_2\)</span> <span class="math display">\[2 \rightarrow 0010 \quad|\quad 5 \rightarrow 0101 \quad|\quad 9 \rightarrow 1001 \quad|\quad \text{A} \rightarrow 1010\]</span> <span class="math display">\[(259\text{A})_{16} = (0010010110011010)_2\]</span></p>
+</section>
+<section class="slide level2">
+
+<p><strong>Exemplo 2:</strong> <span class="math inline">\((\text{CAFE},3\text{D})_{16} \rightarrow (\ \ \dots\ \ )_2\)</span> <span class="math display">\[\text{C} \rightarrow 1100 \quad|\quad \text{A} \rightarrow 1010 \quad|\quad \text{F} \rightarrow 1111 \quad|\quad \text{E} \rightarrow 1110\]</span> <span class="math display">\[\cdot \quad 3 \rightarrow 0011 \quad|\quad \text{D} \rightarrow 1101\]</span> <span class="math display">\[(\text{CAFE},3\text{D})_{16} = (1100101011111110,00111101)_2\]</span></p>
 </section>
 <section id="binário-rightarrow-hexadecimal-exemplo" class="slide level2">
 <h2>Binário <span class="math inline">\(\rightarrow\)</span> Hexadecimal: Exemplo</h2>
@@ -630,10 +706,15 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <li class="fragment">Agrupe de <strong>4 em 4 bits</strong> a partir do ponto fracionário.</li>
 <li class="fragment">Complete com zeros quando necessário.</li>
 </ul>
+<div class="fragment">
 <p><strong>Exemplo:</strong> <span class="math inline">\((10001001,11)_2 \rightarrow (\ \ \dots\ \ )_{16}\)</span></p>
 <ul>
 <li class="fragment"><strong>Agrupamento:</strong> <span class="math display">\[\underbrace{1000}_{8} \ \underbrace{1001}_{9} \ \cdot \ \underbrace{1100}_{\text{C}}\]</span></li>
 </ul>
+</div>
+</section>
+<section class="slide level2">
+
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -681,6 +762,7 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <li class="fragment"><strong>NÃO</strong> existe uma conversão direta e simples entre a base <strong>Hexadecimal</strong> e a base <strong>Octal</strong>.</li>
 <li class="fragment">A conversão deve obrigatoriamente usar o <strong>Binário</strong> como intermediário!</li>
 </ul>
+<div class="fragment">
 <div class="cell" data-reveal="true" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -696,14 +778,29 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 </div>
 </div>
 </div>
+</div>
 </section>
-<section id="hexadecimal-rightarrow-octal-exemplo" class="slide level2">
+<section id="hexadecimal-rightarrow-octal-exemplo" class="slide level2 smaller">
 <h2>Hexadecimal <span class="math inline">\(\rightarrow\)</span> Octal: Exemplo</h2>
 <p><strong>Exemplo:</strong> Converter <span class="math inline">\((\text{CAD})_{16} \rightarrow (\ \ \dots\ \ )_8\)</span></p>
 <ol type="1">
-<li class="fragment"><p><strong>Passo 1: Hexadecimal <span class="math inline">\(\rightarrow\)</span> Binário (4 bits cada)</strong> <span class="math display">\[\text{C} \rightarrow 1100 \quad|\quad \text{A} \rightarrow 1010 \quad|\quad \text{D} \rightarrow 1101\]</span> <span class="math display">\[(\text{CAD})_{16} = (110010101101)_2\]</span></p></li>
-<li class="fragment"><p><strong>Passo 2: Binário <span class="math inline">\(\rightarrow\)</span> Octal (Reagrupar em 3 bits)</strong> <span class="math display">\[\underbrace{110}_{6} \ \ \underbrace{010}_{2} \ \ \underbrace{101}_{5} \ \ \underbrace{101}_{5}\]</span></p></li>
+<li class="fragment"><strong>Passo 1: Hexadecimal <span class="math inline">\(\rightarrow\)</span> Binário (4 bits cada)</strong> <span class="math display">\[
+\text{C} \rightarrow 1100 \quad|\quad \text{A} \rightarrow 1010 \quad|\quad \text{D} \rightarrow 1101
+\]</span></li>
 </ol>
+<div class="fragment">
+<p><span class="math display">\[
+(\text{CAD})_{16} = (110010101101)_2
+\]</span></p>
+</div>
+<ol start="2" type="1">
+<li class="fragment"><strong>Passo 2: Binário <span class="math inline">\(\rightarrow\)</span> Octal (Reagrupar em 3 bits)</strong> <span class="math display">\[
+\underbrace{110}_{6} \ \ \underbrace{010}_{2} \ \ \underbrace{101}_{5} \ \ \underbrace{101}_{5}
+\]</span></li>
+</ol>
+</section>
+<section class="slide level2">
+
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -721,10 +818,22 @@ O_3 \cdot 8^3 + O_2 \cdot 8^2 + O_1 \cdot 8^1 + O_0 \cdot 8^0 + O_{-1} \cdot 8^{
 <section id="octal-rightarrow-hexadecimal-exemplo" class="slide level2">
 <h2>Octal <span class="math inline">\(\rightarrow\)</span> Hexadecimal: Exemplo</h2>
 <p><strong>Exemplo:</strong> Converter <span class="math inline">\((652)_8 \rightarrow (\ \ \dots\ \ )_{16}\)</span></p>
-<ol type="1">
-<li class="fragment"><p><strong>Passo 1: Octal <span class="math inline">\(\rightarrow\)</span> Binário (3 bits cada)</strong> <span class="math display">\[6 \rightarrow 110 \quad|\quad 5 \rightarrow 101 \quad|\quad 2 \rightarrow 010\]</span> <span class="math display">\[(652)_8 = (110101010)_2\]</span></p></li>
-<li class="fragment"><p><strong>Passo 2: Binário <span class="math inline">\(\rightarrow\)</span> Hexadecimal (Reagrupar em 4 bits)</strong> <span class="math display">\[\underbrace{0001}_{1} \ \ \underbrace{1010}_{\text{A}} \ \ \underbrace{1010}_{\text{A}}\]</span></p></li>
-</ol>
+<div class="fragment">
+<p><strong>Passo 1: Octal <span class="math inline">\(\rightarrow\)</span> Binário (3 bits cada)</strong> <span class="math display">\[
+6 \rightarrow 110 \quad|\quad 5 \rightarrow 101 \quad|\quad 2 \rightarrow 010
+\]</span> <span class="math display">\[
+(652)_8 = (110101010)_2
+\]</span></p>
+</div>
+</section>
+<section class="slide level2">
+
+<p><strong>Passo 2: Binário <span class="math inline">\(\rightarrow\)</span> Hexadecimal (Reagrupar em 4 bits)</strong> <span class="math display">\[
+\underbrace{0001}_{1} \ \ \underbrace{1010}_{\text{A}} \ \ \underbrace{1010}_{\text{A}}
+\]</span></p>
+</section>
+<section class="slide level2">
+
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">

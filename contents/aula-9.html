@@ -209,6 +209,7 @@ Caio Sereno Santos Rebouças
 <ul>
 <li class="fragment">Somar os números binários <span class="math inline">\(110_2\)</span> (<span class="math inline">\(6_{10}\)</span>) e <span class="math inline">\(101_2\)</span> (<span class="math inline">\(5_{10}\)</span>):</li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{array}{r@{\quad}l}
   \text{Carry:} &amp; \small{1\,0\,0} \\
@@ -218,6 +219,7 @@ Caio Sereno Santos Rebouças
   &amp; \mathbf{1011_2} \quad (11_{10})
 \end{array}
 \]</span></p>
+</div>
 <ul>
 <li class="fragment">Análise posicional: <span class="math inline">\(1 \times 2^3 + 0 \times 2^2 + 1 \times 2^1 + 1 \times 2^0 = 11_{10}\)</span>.</li>
 </ul>
@@ -225,9 +227,8 @@ Caio Sereno Santos Rebouças
 <section id="exercício-adição-binária" class="slide level2">
 <h2>Exercício: Adição Binária</h2>
 <ul>
-<li class="fragment">Calcule a seguinte soma em binário:</li>
+<li class="fragment">Calcule a seguinte soma em binário: <span class="math display">\[11011_2 + 1111_2\]</span></li>
 </ul>
-<p><span class="math display">\[11011_2 + 1111_2\]</span></p>
 <div class="fragment">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -239,12 +240,12 @@ Caio Sereno Santos Rebouças
 </div>
 <div class="callout-content">
 <p><span class="math display">\[
-\begin{array}{r@{\quad}l}
-  \text{Carry:} &amp; \small{1\,1\,1\,1\,1} \\
-  &amp; 11011_2 \quad (27_{10}) \\
-+ &amp; 01111_2 \quad (15_{10}) \\
-\hline
-  &amp; \mathbf{101010_2} \quad (42_{10})
+\begin{array}{@{}l@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{\quad}l@{}}
+  \text{Carry: } &amp; \small{1} &amp; \small{1}  &amp; \small{1} &amp; \small{1} &amp; \small{1} &amp;  &amp; \\
+      &amp; &amp; 1  &amp; 1 &amp; 0 &amp; 1 &amp; 1 \ \  (27_{10}) \\
+  +   &amp; &amp; 1  &amp; 1 &amp; 1 &amp; 1 &amp; 1  \ \ (15_{10}) \\
+  \hline{} \\
+  &amp;\mathbf{1} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{0} &amp; \mathbf{1} &amp; \mathbf{0} \ \ \mathbf{(42_{10})}
 \end{array}
 \]</span></p>
 </div>
@@ -252,7 +253,7 @@ Caio Sereno Santos Rebouças
 </div>
 </div>
 </section>
-<section id="conceito-subtração-binária-empréstimo" class="slide level2">
+<section id="conceito-subtração-binária-empréstimo" class="slide level2 smaller">
 <h2>Conceito: Subtração Binária (Empréstimo)</h2>
 <ul>
 <li class="fragment">Operações diretas sem empréstimo:
@@ -271,26 +272,22 @@ Caio Sereno Santos Rebouças
 <section id="exemplo-subtração-binária" class="slide level2">
 <h2>Exemplo: Subtração Binária</h2>
 <ul>
-<li class="fragment">Subtrair <span class="math inline">\(111_2\)</span> (<span class="math inline">\(7_{10}\)</span>) de <span class="math inline">\(1110_2\)</span> (<span class="math inline">\(14_{10}\)</span>):</li>
-</ul>
-<p><span class="math display">\[
+<li class="fragment"><p>Subtrair <span class="math inline">\(111_2\)</span> (<span class="math inline">\(7_{10}\)</span>) de <span class="math inline">\(1110_2\)</span> (<span class="math inline">\(14_{10}\)</span>): <span class="math display">\[
 \begin{array}{r@{\quad}l}
   &amp; 1110_2 \quad (14_{10}) \\
 - &amp; 0111_2 \quad (7_{10}) \\
 \hline
   &amp; \mathbf{0111_2} \quad (7_{10})
 \end{array}
-\]</span></p>
-<ul>
-<li class="fragment">Coluna <span class="math inline">\(2^0\)</span>: <span class="math inline">\(0 - 1 \implies\)</span> pede emprestado de <span class="math inline">\(2^1\)</span>, tornando-se <span class="math inline">\((2 + 0) - 1 = 1\)</span>.</li>
+\]</span></p></li>
+<li class="fragment"><p>Coluna <span class="math inline">\(2^0\)</span>: <span class="math inline">\(0 - 1 \implies\)</span> pede emprestado de <span class="math inline">\(2^1\)</span>, tornando-se <span class="math inline">\((2 + 0) - 1 = 1\)</span>.</p></li>
 </ul>
 </section>
 <section id="exercício-subtração-binária" class="slide level2">
 <h2>Exercício: Subtração Binária</h2>
 <ul>
-<li class="fragment">Calcule a seguinte subtração em binário:</li>
+<li class="fragment">Calcule a seguinte subtração em binário: <span class="math display">\[10101_2 - 1111_2\]</span></li>
 </ul>
-<p><span class="math display">\[10101_2 - 1111_2\]</span></p>
 <div class="fragment">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -330,8 +327,9 @@ Caio Sereno Santos Rebouças
 <section id="multiplicação-binária-exemplo-1" class="slide level2">
 <h2>Multiplicação Binária: Exemplo 1</h2>
 <ul>
-<li class="fragment">Calcular <span class="math inline">\(1010_2 \times 101_2\)</span> (<span class="math inline">\(10_{10} \times 5_{10} = 50_{10}\)</span>):</li>
+<li class="fragment">Calcular <span class="math inline">\(1010_2 \times 101_2\)</span>:</li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{array}{r}
   1010_2 \\
@@ -344,30 +342,32 @@ Caio Sereno Santos Rebouças
   \mathbf{110010_2} \quad (50_{10})
 \end{array}
 \]</span></p>
+</div>
 </section>
 <section id="multiplicação-binária-exemplo-2" class="slide level2">
 <h2>Multiplicação Binária: Exemplo 2</h2>
 <ul>
-<li class="fragment">Calcular <span class="math inline">\(1010_2 \times 11_2\)</span> (<span class="math inline">\(10_{10} \times 3_{10} = 30_{10}\)</span>):</li>
+<li class="fragment">Calcular <span class="math inline">\(1010_2 \times 11_2\)</span>:</li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{array}{r}
   1010_2 \\
-\times \quad 11_2 \\
-\hline
+  \times \quad 11_2 \\
+  \hline
   1010 \\
-+ 1010\phantom{0} \\
-\hline
+  + 1010\phantom{0} \\
+  \hline
   \mathbf{11110_2} \quad (30_{10})
 \end{array}
 \]</span></p>
+</div>
 </section>
 <section id="exercício-multiplicação-binária" class="slide level2">
 <h2>Exercício: Multiplicação Binária</h2>
 <ul>
-<li class="fragment">Calcule o produto binário:</li>
+<li class="fragment">Calcule o produto binário: <span class="math display">\[1101_2 \times 11_2\]</span></li>
 </ul>
-<p><span class="math display">\[1101_2 \times 11_2\]</span></p>
 <div class="fragment">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -409,6 +409,7 @@ Caio Sereno Santos Rebouças
 <ul>
 <li class="fragment">Calcular <span class="math inline">\(101010_2 \div 110_2\)</span> (<span class="math inline">\(42_{10} \div 6_{10}\)</span>):</li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{array}{l}
 101010_2 \;\vert\; 110_2 \\
@@ -417,6 +418,10 @@ Caio Sereno Santos Rebouças
 \text{Resto: } \mathbf{0_2}
 \end{array}
 \]</span></p>
+</div>
+</section>
+<section class="slide level2">
+
 <ol type="1">
 <li class="fragment"><span class="math inline">\(101_2 &lt; 110_2 \implies 0\)</span> no quociente.</li>
 <li class="fragment"><span class="math inline">\(1010_2 \ge 110_2 \implies 1\)</span> no quociente, resta <span class="math inline">\(100_2\)</span>.</li>
@@ -469,7 +474,7 @@ Caio Sereno Santos Rebouças
 <li class="fragment"><strong>Exemplo</strong>: <span class="math inline">\(5 + 4 = 9_{10} \implies 9 = 1 \times 8 + 1 \implies \text{Resultado } 1, \text{vai } 1\)</span>.</li>
 </ul>
 </section>
-<section id="adição-octal-exemplos" class="slide level2">
+<section id="adição-octal-exemplos" class="slide level2 smaller">
 <h2>Adição Octal: Exemplos</h2>
 <div class="columns">
 <div class="column">
@@ -504,9 +509,8 @@ Caio Sereno Santos Rebouças
 <section id="exercício-adição-octal" class="slide level2">
 <h2>Exercício: Adição Octal</h2>
 <ul>
-<li class="fragment">Calcule a soma em base 8:</li>
+<li class="fragment">Calcule a soma em base 8: <span class="math display">\[1776_8 + 345_8\]</span></li>
 </ul>
-<p><span class="math display">\[1776_8 + 345_8\]</span></p>
 <div class="fragment">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -551,7 +555,9 @@ Caio Sereno Santos Rebouças
 <li class="fragment">Coluna 1: <span class="math inline">\(3 &lt; 6 \implies (8+3) - 6 = \mathbf{5}\)</span></li>
 <li class="fragment">Coluna 2: <span class="math inline">\(6 - 5 = \mathbf{1}\)</span></li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[\text{Resultado: } \mathbf{157_8}\]</span></p>
+</div>
 </div><div class="column">
 <p><strong>Exemplo 2:</strong> <span class="math inline">\(624_8 - 265_8\)</span></p>
 <ul>
@@ -559,7 +565,9 @@ Caio Sereno Santos Rebouças
 <li class="fragment">Coluna 1: <span class="math inline">\(1 &lt; 6 \implies (8+1) - 6 = \mathbf{3}\)</span></li>
 <li class="fragment">Coluna 2: <span class="math inline">\(5 - 2 = \mathbf{3}\)</span></li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[\text{Resultado: } \mathbf{337_8}\]</span></p>
+</div>
 </div></div>
 </section>
 <section id="exercícios-subtração-octal" class="slide level2">
@@ -600,7 +608,7 @@ Caio Sereno Santos Rebouças
 <section id="multiplicação-octal-exemplos" class="slide level2">
 <h2>Multiplicação Octal: Exemplos</h2>
 <div class="columns">
-<div class="column">
+<div class="column fragment">
 <p><strong>Exemplo 1:</strong> <span class="math inline">\(72_8 \times 12_8\)</span></p>
 <p><span class="math display">\[
 \begin{array}{r}
@@ -613,7 +621,7 @@ Caio Sereno Santos Rebouças
   \mathbf{1104_8}
 \end{array}
 \]</span></p>
-</div><div class="column">
+</div><div class="column fragment">
 <p><strong>Exemplo 2:</strong> <span class="math inline">\(357_8 \times 23_8\)</span></p>
 <p><span class="math display">\[
 \begin{array}{r}
@@ -655,9 +663,6 @@ Caio Sereno Santos Rebouças
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
 </section></section>
 <section>
 <section id="aritmética-hexadecimal" class="title-slide slide level1 center">
@@ -679,8 +684,9 @@ Caio Sereno Santos Rebouças
 <section id="adição-hexadecimal-exemplos" class="slide level2">
 <h2>Adição Hexadecimal: Exemplos</h2>
 <div class="columns">
-<div class="column">
+<div class="column fragment">
 <p><strong>Exemplo 1:</strong></p>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{array}{r}
   5689_{16} \\
@@ -689,12 +695,14 @@ Caio Sereno Santos Rebouças
   \mathbf{9BFD_{16}}
 \end{array}
 \]</span></p>
+</div>
 <ul>
 <li class="fragment"><span class="math inline">\(8+7=15 \implies \text{F}\)</span></li>
 <li class="fragment"><span class="math inline">\(6+5=11 \implies \text{B}\)</span></li>
 </ul>
-</div><div class="column">
+</div><div class="column fragment">
 <p><strong>Exemplo 2:</strong></p>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{array}{r}
   \small{1\,1\,1\phantom{0}} \\
@@ -704,6 +712,7 @@ Caio Sereno Santos Rebouças
   \mathbf{188A_{16}}
 \end{array}
 \]</span></p>
+</div>
 <ul>
 <li class="fragment"><span class="math inline">\(\text{D}+\text{D} = 26 = 1\times 16 + \mathbf{10(\text{A})}\)</span></li>
 <li class="fragment"><span class="math inline">\(1+\text{D}+\text{A} = 24 = 1\times 16 + \mathbf{8}\)</span></li>
@@ -811,6 +820,7 @@ Caio Sereno Santos Rebouças
 <ul>
 <li class="fragment">Calcular <span class="math inline">\(94_{16} \times 12_{16}\)</span>:</li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{array}{r}
   94_{16} \\
@@ -822,6 +832,7 @@ Caio Sereno Santos Rebouças
   \mathbf{A68_{16}}
 \end{array}
 \]</span></p>
+</div>
 <ul>
 <li class="fragment"><span class="math inline">\(2 \times 4 = 8\)</span></li>
 <li class="fragment"><span class="math inline">\(2 \times 9 = 18_{10} = 1 \times 16 + 2 \implies 128_{16}\)</span></li>
@@ -832,6 +843,7 @@ Caio Sereno Santos Rebouças
 <ul>
 <li class="fragment">Calcular <span class="math inline">\(\text{ABC}_{16} \times 23_{16}\)</span>:</li>
 </ul>
+<div class="fragment">
 <p><span class="math display">\[
 \begin{array}{r}
   \text{ABC}_{16} \\
@@ -843,6 +855,7 @@ Caio Sereno Santos Rebouças
   \mathbf{177B4_{16}}
 \end{array}
 \]</span></p>
+</div>
 <ul>
 <li class="fragment"><span class="math inline">\(3 \times \text{C} = 36_{10} = 2 \times 16 + \mathbf{4}\)</span> (vai 2)</li>
 <li class="fragment"><span class="math inline">\(3 \times \text{B} + 2 = 35_{10} = 2 \times 16 + \mathbf{3}\)</span> (vai 2)</li>
